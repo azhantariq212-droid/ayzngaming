@@ -1,57 +1,360 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AYZN Gaming - Latest Gaming News</title>
-    <meta name="description" content="Latest gaming news, updates, reviews and gaming industry stories.">
-    <style>
-        body {
-            margin: 0;
-            background: #101014;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
-        header {
-            padding: 25px 8%;
-            background: #18181f;
-            font-size: 28px;
-            font-weight: bold;
-        }
-        header span { color: #a855f7; }
-        nav {
-            padding: 15px 8%;
-            background: #22222b;
-        }
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-right: 25px;
-        }
-        main { padding: 60px 8%; }
-        h1 { font-size: 42px; }
-        .news {
-            background: #20202a;
-            padding: 25px;
-            border-radius: 12px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AYZN Gaming — Your world of gaming news, reviews, updates and stories.">
+<title>AYZN Gaming | Play Beyond</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#09090d;
+  --panel:#111118;
+  --panel2:#171721;
+  --purple:#9b5cff;
+  --text:#f6f4fc;
+  --muted:#9996a8;
+  --line:#272532;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+}
+a{text-decoration:none;color:inherit}
+header{
+  height:76px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 7%;position:sticky;top:0;z-index:10;
+  background:rgba(9,9,13,.94);backdrop-filter:blur(15px);
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px}
+.logo span{color:var(--purple)}
+.logo small{display:block;font-size:8px;letter-spacing:4px;color:var(--muted)}
+nav{display:flex;gap:30px;font-size:13px;color:#c6c3d0}
+nav a:hover{color:var(--purple)}
+.header-right{display:flex;gap:16px;align-items:center}
+.search{
+  background:#171720;border:1px solid var(--line);
+  padding:11px 14px;border-radius:7px;color:white;width:155px;
+}
+.menu{display:none;background:none;color:white;border:0;font-size:25px}
+.container{width:86%;max-width:1350px;margin:auto}
+.hero{
+  padding:55px 0 35px;
+  display:grid;grid-template-columns:1.65fr 1fr;gap:22px;
+}
+.feature{
+  min-height:410px;border-radius:13px;overflow:hidden;
+  position:relative;display:flex;align-items:flex-end;
+  background:
+  linear-gradient(0deg,#080810 0%,rgba(8,8,16,.15) 85%),
+  url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200') center/cover;
+  border:1px solid #30243f;
+}
+.feature-content{padding:35px;max-width:700px}
+.tag{
+  display:inline-block;background:#9b5cff;color:white;
+  padding:7px 11px;border-radius:4px;font-size:10px;
+  font-weight:800;letter-spacing:1px;text-transform:uppercase;
+}
+.feature h1{font-size:clamp(32px,4vw,54px);line-height:1.08;margin:18px 0}
+.feature p{color:#c2bdce;line-height:1.7;font-size:14px;max-width:550px}
+.meta{font-size:11px;color:#aaa5b6;margin-top:20px}
+.side-stories{display:grid;gap:16px}
+.side-card{
+  border:1px solid var(--line);border-radius:10px;
+  background:var(--panel);overflow:hidden;
+  display:grid;grid-template-columns:43% 57%;min-height:195px;
+}
+.side-card img{width:100%;height:100%;object-fit:cover}
+.side-content{padding:18px}
+.side-content h3{font-size:17px;line-height:1.4;margin:12px 0}
+.side-content p{font-size:11px;color:var(--muted)}
+.section-head{
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--line);padding-bottom:15px;margin:35px 0 22px;
+}
+.section-head h2{font-size:22px;margin:0}
+.section-head span{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:1px}
+.trending{
+  display:flex;gap:12px;overflow:auto;padding:4px 0 12px;
+}
+.game{
+  min-width:150px;padding:18px;background:var(--panel);
+  border:1px solid var(--line);border-radius:9px;
+  font-weight:700;font-size:13px;
+}
+.game span{display:block;font-size:25px;margin-bottom:12px}
+.game:hover{border-color:var(--purple);transform:translateY(-3px)}
+.categories{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.category{
+  border:1px solid var(--line);background:var(--panel);
+  color:#c5c1ce;padding:10px 17px;border-radius:6px;
+  cursor:pointer;font-size:12px;
+}
+.category.active,.category:hover{
+  background:var(--purple);border-color:var(--purple);color:white;
+}
+.news-layout{display:grid;grid-template-columns:1fr 300px;gap:28px}
+.news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.news-card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;overflow:hidden;transition:.2s;
+}
+.news-card:hover{transform:translateY(-4px);border-color:#7450a8}
+.news-card img{width:100%;height:190px;object-fit:cover}
+.news-body{padding:19px}
+.news-body h3{font-size:17px;line-height:1.5;margin:12px 0}
+.news-body p{font-size:12px;color:var(--muted);line-height:1.7}
+.news-body .meta{margin-top:16px}
+.label{font-size:10px;color:#b58aff;font-weight:800;letter-spacing:1px}
+.sidebar{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:22px;height:max-content;
+}
+.sidebar h3{margin:0 0 22px;font-size:18px}
+.rank{
+  display:flex;gap:14px;align-items:center;
+  padding:15px 0;border-bottom:1px solid var(--line);
+}
+.rank strong{font-size:24px;color:var(--purple)}
+.rank p{font-size:13px;font-weight:600;margin:0}
+.rank small{color:var(--muted);font-size:10px}
+.newsletter{
+  margin:60px 0;padding:40px;
+  background:linear-gradient(120deg,#211337,#11111c 75%);
+  border:1px solid #45305e;border-radius:12px;text-align:center;
+}
+.newsletter h2{font-size:27px;margin:0 0 12px}
+.newsletter p{font-size:13px;color:#bbb4ca}
+.newsletter input{
+  background:#0b0b12;border:1px solid #484057;
+  padding:14px;width:260px;color:white;border-radius:5px;
+  margin:12px 5px;
+}
+.newsletter button,.read{
+  padding:14px 20px;border:0;border-radius:5px;
+  background:var(--purple);color:white;font-weight:800;cursor:pointer;
+}
+footer{
+  border-top:1px solid var(--line);padding:35px 7%;
+  display:flex;justify-content:space-between;gap:20px;
+  color:var(--muted);font-size:12px;flex-wrap:wrap;
+}
+footer strong{color:white}
+.empty{color:var(--muted);font-size:14px;display:none}
+@media(max-width:850px){
+ header{padding:0 5%}
+ nav{display:none;position:absolute;top:76px;left:0;width:100%;
+ background:#111118;padding:25px;flex-direction:column}
+ nav.open{display:flex}
+ .menu{display:block}
+ .search{width:110px}
+ .container{width:92%}
+ .hero{grid-template-columns:1fr}
+ .feature{min-height:390px}
+ .side-card{min-height:160px}
+ .news-layout{grid-template-columns:1fr}
+ .sidebar{display:none}
+}
+@media(max-width:550px){
+ .header-right .search{display:none}
+ .feature-content{padding:22px}
+ .feature{min-height:380px}
+ .side-card{grid-template-columns:40% 60%}
+ .side-content{padding:12px}
+ .side-content h3{font-size:14px}
+ .news-grid{grid-template-columns:1fr}
+ .news-card img{height:210px}
+ .newsletter{padding:30px 15px}
+ .newsletter input{width:100%;margin:10px 0}
+ .newsletter button{width:100%}
+}
+</style>
 </head>
+
 <body>
-    <header>AYZN <span>GAMING</span></header>
-    <nav>
-        <a href="#">Home</a>
-        <a href="#">News</a>
-        <a href="#">Reviews</a>
-        <a href="#">Guides</a>
-    </nav>
-    <main>
-        <h1>LEVEL UP YOUR GAMING WORLD</h1>
-        <p>Latest gaming news, updates and everything happening in gaming.</p>
-        <div class="news">
-            <h2>Welcome to AYZN Gaming</h2>
-            <p>Your destination for worldwide gaming news.</p>
-        </div>
-    </main>
+<header>
+  <a class="logo" href="#">AYZN<span>.</span><small>GAMING</small></a>
+  <nav id="nav">
+    <a href="#">Home</a>
+    <a href="#latest">Latest News</a>
+    <a href="#trending">Trending</a>
+    <a href="#categories">Platforms</a>
+  </nav>
+  <div class="header-right">
+    <input class="search" id="search" placeholder="Search news...">
+    <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <article class="feature">
+    <div class="feature-content">
+      <span class="tag">FEATURED STORY</span>
+      <h1>THE NEXT ERA OF GAMING STARTS HERE.</h1>
+      <p>Discover the stories, innovations and worlds shaping the future of video games.</p>
+      <div class="meta">AYZN EDITORIAL &nbsp; • &nbsp; FEATURED</div>
+    </div>
+  </article>
+
+  <div class="side-stories">
+    <article class="side-card">
+      <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=500" alt="Gaming setup">
+      <div class="side-content">
+        <span class="label">INDUSTRY</span>
+        <h3>Gaming is evolving. Here's what comes next.</h3>
+        <p>AYZN EDITORIAL</p>
+      </div>
+    </article>
+    <article class="side-card">
+      <img src="https://images.unsplash.com/photo-1592155931584-901ac15763e3?w=500" alt="Gaming controller">
+      <div class="side-content">
+        <span class="label">GAMING CULTURE</span>
+        <h3>Why gaming continues to bring the world together.</h3>
+        <p>AYZN EDITORIAL</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="trending">
+  <div class="section-head">
+    <h2>Trending Games</h2><span>EXPLORE THE WORLD</span>
+  </div>
+  <div class="trending">
+    <div class="game"><span>🎯</span>Call of Duty</div>
+    <div class="game"><span>🚌</span>Fortnite</div>
+    <div class="game"><span>⚔️</span>GTA</div>
+    <div class="game"><span>🛡️</span>Elden Ring</div>
+    <div class="game"><span>🚗</span>Forza</div>
+    <div class="game"><span>🎮</span>Minecraft</div>
+  </div>
+</section>
+
+<section id="latest">
+  <div class="section-head">
+    <h2>Latest Stories</h2><span>STAY IN THE GAME</span>
+  </div>
+
+  <div class="categories" id="categories">
+    <button class="category active" data-cat="all">All News</button>
+    <button class="category" data-cat="pc">PC</button>
+    <button class="category" data-cat="playstation">PlayStation</button>
+    <button class="category" data-cat="xbox">Xbox</button>
+    <button class="category" data-cat="nintendo">Nintendo</button>
+    <button class="category" data-cat="mobile">Mobile</button>
+  </div>
+
+  <div class="news-layout">
+    <div>
+      <div class="news-grid" id="newsGrid">
+        <article class="news-card" data-cat="pc">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700" alt="Gaming event">
+          <div class="news-body">
+            <span class="label">PC GAMING</span>
+            <h3>The PC gaming world keeps pushing boundaries</h3>
+            <p>Explore the technology and experiences changing PC gaming.</p>
+            <div class="meta">AYZN EDITORIAL · FEATURE</div>
+          </div>
+        </article>
+
+        <article class="news-card" data-cat="playstation">
+          <img src="https://images.unsplash.com/photo-1605901309584-818e25960a8f?w=700" alt="Console gaming">
+          <div class="news-body">
+            <span class="label">PLAYSTATION</span>
+            <h3>What makes the next generation of consoles exciting?</h3>
+            <p>A look at the features shaping modern console experiences.</p>
+            <div class="meta">AYZN EDITORIAL · FEATURE</div>
+          </div>
+        </article>
+
+        <article class="news-card" data-cat="xbox">
+          <img src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=700" alt="Gaming controller">
+          <div class="news-body">
+            <span class="label">XBOX</span>
+            <h3>The changing future of console gaming</h3>
+            <p>Discover the ideas and technology behind modern gaming.</p>
+            <div class="meta">AYZN EDITORIAL · FEATURE</div>
+          </div>
+        </article>
+
+        <article class="news-card" data-cat="mobile">
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700" alt="Video gaming">
+          <div class="news-body">
+            <span class="label">MOBILE GAMING</span>
+            <h3>Mobile gaming is becoming a bigger universe</h3>
+            <p>How mobile platforms are changing the way people play.</p>
+            <div class="meta">AYZN EDITORIAL · FEATURE</div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="empty">No stories found. Try another search.</p>
+    </div>
+
+    <aside class="sidebar">
+      <h3>Popular Right Now</h3>
+      <div class="rank"><strong>01</strong><div><p>Grand Theft Auto</p><small>Trending game</small></div></div>
+      <div class="rank"><strong>02</strong><div><p>Call of Duty</p><small>Trending game</small></div></div>
+      <div class="rank"><strong>03</strong><div><p>Fortnite</p><small>Trending game</small></div></div>
+      <div class="rank"><strong>04</strong><div><p>Minecraft</p><small>Trending game</small></div></div>
+      <div class="rank"><strong>05</strong><div><p>Elden Ring</p><small>Trending game</small></div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="newsletter">
+  <span class="tag">THE AYZN UPDATE</span>
+  <h2>Never Miss a Game-Changing Story.</h2>
+  <p>Gaming news, delivered straight to your inbox.</p>
+  <form onsubmit="event.preventDefault();alert('Newsletter signup will be available soon!')">
+    <input type="email" placeholder="Your email address" required>
+    <button type="submit">COMING SOON</button>
+  </form>
+</section>
+
+</main>
+
+<footer>
+  <div><strong>AYZN GAMING.</strong><br>PLAY BEYOND.</div>
+  <div>Independent gaming culture & editorial platform.</div>
+  <div>© 2026 AYZN GAMING</div>
+</footer>
+
+<script>
+const buttons=document.querySelectorAll('.category');
+const cards=document.querySelectorAll('.news-card');
+const search=document.getElementById('search');
+let active='all';
+
+function filterNews(){
+  let query=search.value.toLowerCase();
+  let visible=0;
+  cards.forEach(card=>{
+    let category=card.dataset.cat;
+    let matchesCategory=active==='all'||category===active;
+    let matchesSearch=card.innerText.toLowerCase().includes(query);
+    card.style.display=matchesCategory&&matchesSearch?'block':'none';
+    if(matchesCategory&&matchesSearch)visible++;
+  });
+  document.getElementById('empty').style.display=visible?'none':'block';
+}
+buttons.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    buttons.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    active=btn.dataset.cat;
+    filterNews();
+  });
+});
+search.addEventListener('input',filterNews);
+</script>
 </body>
 </html>
