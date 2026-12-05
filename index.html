@@ -4,357 +4,298 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="AYZN Gaming — Your world of gaming news, reviews, updates and stories.">
-<title>AYZN Gaming | Play Beyond</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+<title>Ayzn Gaming - Gaming News &amp; Reviews</title>
 <style>
-:root {
-  --bg:#09090d;
-  --panel:#111118;
-  --panel2:#171721;
-  --purple:#9b5cff;
-  --text:#f6f4fc;
-  --muted:#9996a8;
-  --line:#272532;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-}
-a{text-decoration:none;color:inherit}
-header{
-  height:76px;border-bottom:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 7%;position:sticky;top:0;z-index:10;
-  background:rgba(9,9,13,.94);backdrop-filter:blur(15px);
-}
-.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px}
-.logo span{color:var(--purple)}
-.logo small{display:block;font-size:8px;letter-spacing:4px;color:var(--muted)}
-nav{display:flex;gap:30px;font-size:13px;color:#c6c3d0}
-nav a:hover{color:var(--purple)}
-.header-right{display:flex;gap:16px;align-items:center}
-.search{
-  background:#171720;border:1px solid var(--line);
-  padding:11px 14px;border-radius:7px;color:white;width:155px;
-}
-.menu{display:none;background:none;color:white;border:0;font-size:25px}
-.container{width:86%;max-width:1350px;margin:auto}
-.hero{
-  padding:55px 0 35px;
-  display:grid;grid-template-columns:1.65fr 1fr;gap:22px;
-}
-.feature{
-  min-height:410px;border-radius:13px;overflow:hidden;
-  position:relative;display:flex;align-items:flex-end;
-  background:
-  linear-gradient(0deg,#080810 0%,rgba(8,8,16,.15) 85%),
-  url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200') center/cover;
-  border:1px solid #30243f;
-}
-.feature-content{padding:35px;max-width:700px}
-.tag{
-  display:inline-block;background:#9b5cff;color:white;
-  padding:7px 11px;border-radius:4px;font-size:10px;
-  font-weight:800;letter-spacing:1px;text-transform:uppercase;
-}
-.feature h1{font-size:clamp(32px,4vw,54px);line-height:1.08;margin:18px 0}
-.feature p{color:#c2bdce;line-height:1.7;font-size:14px;max-width:550px}
-.meta{font-size:11px;color:#aaa5b6;margin-top:20px}
-.side-stories{display:grid;gap:16px}
-.side-card{
-  border:1px solid var(--line);border-radius:10px;
-  background:var(--panel);overflow:hidden;
-  display:grid;grid-template-columns:43% 57%;min-height:195px;
-}
-.side-card img{width:100%;height:100%;object-fit:cover}
-.side-content{padding:18px}
-.side-content h3{font-size:17px;line-height:1.4;margin:12px 0}
-.side-content p{font-size:11px;color:var(--muted)}
-.section-head{
-  display:flex;justify-content:space-between;align-items:center;
-  border-bottom:1px solid var(--line);padding-bottom:15px;margin:35px 0 22px;
-}
-.section-head h2{font-size:22px;margin:0}
-.section-head span{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:1px}
-.trending{
-  display:flex;gap:12px;overflow:auto;padding:4px 0 12px;
-}
-.game{
-  min-width:150px;padding:18px;background:var(--panel);
-  border:1px solid var(--line);border-radius:9px;
-  font-weight:700;font-size:13px;
-}
-.game span{display:block;font-size:25px;margin-bottom:12px}
-.game:hover{border-color:var(--purple);transform:translateY(-3px)}
-.categories{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
-.category{
-  border:1px solid var(--line);background:var(--panel);
-  color:#c5c1ce;padding:10px 17px;border-radius:6px;
-  cursor:pointer;font-size:12px;
-}
-.category.active,.category:hover{
-  background:var(--purple);border-color:var(--purple);color:white;
-}
-.news-layout{display:grid;grid-template-columns:1fr 300px;gap:28px}
-.news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.news-card{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:10px;overflow:hidden;transition:.2s;
-}
-.news-card:hover{transform:translateY(-4px);border-color:#7450a8}
-.news-card img{width:100%;height:190px;object-fit:cover}
-.news-body{padding:19px}
-.news-body h3{font-size:17px;line-height:1.5;margin:12px 0}
-.news-body p{font-size:12px;color:var(--muted);line-height:1.7}
-.news-body .meta{margin-top:16px}
-.label{font-size:10px;color:#b58aff;font-weight:800;letter-spacing:1px}
-.sidebar{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:10px;padding:22px;height:max-content;
-}
-.sidebar h3{margin:0 0 22px;font-size:18px}
-.rank{
-  display:flex;gap:14px;align-items:center;
-  padding:15px 0;border-bottom:1px solid var(--line);
-}
-.rank strong{font-size:24px;color:var(--purple)}
-.rank p{font-size:13px;font-weight:600;margin:0}
-.rank small{color:var(--muted);font-size:10px}
-.newsletter{
-  margin:60px 0;padding:40px;
-  background:linear-gradient(120deg,#211337,#11111c 75%);
-  border:1px solid #45305e;border-radius:12px;text-align:center;
-}
-.newsletter h2{font-size:27px;margin:0 0 12px}
-.newsletter p{font-size:13px;color:#bbb4ca}
-.newsletter input{
-  background:#0b0b12;border:1px solid #484057;
-  padding:14px;width:260px;color:white;border-radius:5px;
-  margin:12px 5px;
-}
-.newsletter button,.read{
-  padding:14px 20px;border:0;border-radius:5px;
-  background:var(--purple);color:white;font-weight:800;cursor:pointer;
-}
-footer{
-  border-top:1px solid var(--line);padding:35px 7%;
-  display:flex;justify-content:space-between;gap:20px;
-  color:var(--muted);font-size:12px;flex-wrap:wrap;
-}
-footer strong{color:white}
-.empty{color:var(--muted);font-size:14px;display:none}
-@media(max-width:850px){
- header{padding:0 5%}
- nav{display:none;position:absolute;top:76px;left:0;width:100%;
- background:#111118;padding:25px;flex-direction:column}
- nav.open{display:flex}
- .menu{display:block}
- .search{width:110px}
- .container{width:92%}
- .hero{grid-template-columns:1fr}
- .feature{min-height:390px}
- .side-card{min-height:160px}
- .news-layout{grid-template-columns:1fr}
- .sidebar{display:none}
-}
-@media(max-width:550px){
- .header-right .search{display:none}
- .feature-content{padding:22px}
- .feature{min-height:380px}
- .side-card{grid-template-columns:40% 60%}
- .side-content{padding:12px}
- .side-content h3{font-size:14px}
- .news-grid{grid-template-columns:1fr}
- .news-card img{height:210px}
- .newsletter{padding:30px 15px}
- .newsletter input{width:100%;margin:10px 0}
- .newsletter button{width:100%}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#060806;color:#f2f5fa;font-family:Inter,Arial,sans-serif}
+header{text-align:center;padding:48px 16px 32px;background:linear-gradient(180deg,#0b100c,#060806)}
+.logo{font-family:Orbitron,Arial,sans-serif;font-size:56px;letter-spacing:8px;color:#fff}
+.logo span{color:#ff2e7e}
+.tagline{color:#ff6aa9;margin-top:8px;letter-spacing:2px}
+.hero{max-width:896px;margin:0 auto;padding:24px 16px;text-align:center}
+.hero h1{font-family:Orbitron,Arial,sans-serif;font-size:40px;margin-bottom:12px}
+.hero p{color:#b8c4d0;line-height:1.6}
+.filters{max-width:896px;margin:24px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#0b100c;color:#f2f5fa;border:1px solid #2a332e;padding:8px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+.pill.active{background:#ff2e7e;border-color:#ff2e7e;color:#fff}
+.news{max-width:896px;margin:24px auto;padding:0 16px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:#0b100c;border:1px solid #1c241f;border-radius:12px;padding:20px}
+.card h3{font-size:18px;line-height:1.4;margin-bottom:10px}
+.card p{color:#b8c4d0;font-size:14px;line-height:1.6;margin-bottom:10px}
+.meta{display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:12px;color:#8a97a3}
+.chip{background:#ff2e7e;color:#fff;padding:3px 10px;border-radius:999px;font-size:12px}
+.tag{background:#131a15;color:#9fb0a5;padding:2px 8px;border-radius:999px;font-size:11px;margin-right:4px}
+footer{text-align:center;padding:32px 16px;color:#8a97a3;border-top:1px solid #1c241f}
+footer a{color:#ff6aa9;text-decoration:none;margin:0 8px}
+@media(max-width:600px){
+.logo{font-size:34px;letter-spacing:4px}
+.hero h1{font-size:29px}
+.news{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
+
 <header>
-  <a class="logo" href="#">AYZN<span>.</span><small>GAMING</small></a>
-  <nav id="nav">
-    <a href="#">Home</a>
-    <a href="#latest">Latest News</a>
-    <a href="#trending">Trending</a>
-    <a href="#categories">Platforms</a>
-  </nav>
-  <div class="header-right">
-    <input class="search" id="search" placeholder="Search news...">
-    <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
-  </div>
+<div class="logo">AYZN<span> GAMING</span></div>
+<div class="tagline">BREAKING NEWS. EPIC GAMES. REAL ENTERTAINMENT.</div>
 </header>
 
-<main class="container">
-
 <section class="hero">
-  <article class="feature">
-    <div class="feature-content">
-      <span class="tag">FEATURED STORY</span>
-      <h1>THE NEXT ERA OF GAMING STARTS HERE.</h1>
-      <p>Discover the stories, innovations and worlds shaping the future of video games.</p>
-      <div class="meta">AYZN EDITORIAL &nbsp; • &nbsp; FEATURED</div>
-    </div>
-  </article>
-
-  <div class="side-stories">
-    <article class="side-card">
-      <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=500" alt="Gaming setup">
-      <div class="side-content">
-        <span class="label">INDUSTRY</span>
-        <h3>Gaming is evolving. Here's what comes next.</h3>
-        <p>AYZN EDITORIAL</p>
-      </div>
-    </article>
-    <article class="side-card">
-      <img src="https://images.unsplash.com/photo-1592155931584-901ac15763e3?w=500" alt="Gaming controller">
-      <div class="side-content">
-        <span class="label">GAMING CULTURE</span>
-        <h3>Why gaming continues to bring the world together.</h3>
-        <p>AYZN EDITORIAL</p>
-      </div>
-    </article>
-  </div>
+<h1>Gaming News &amp; Reviews</h1>
+<p>Ayzn Gaming is a gaming news and reviews website built for players who want the latest gaming news, honest reviews and the biggest trailers — all in one place. Every article is written and published by us, in our own words.</p>
 </section>
 
-<section id="trending">
-  <div class="section-head">
-    <h2>Trending Games</h2><span>EXPLORE THE WORLD</span>
-  </div>
-  <div class="trending">
-    <div class="game"><span>🎯</span>Call of Duty</div>
-    <div class="game"><span>🚌</span>Fortnite</div>
-    <div class="game"><span>⚔️</span>GTA</div>
-    <div class="game"><span>🛡️</span>Elden Ring</div>
-    <div class="game"><span>🚗</span>Forza</div>
-    <div class="game"><span>🎮</span>Minecraft</div>
-  </div>
-</section>
+<div class="filters">
+<button class="pill active" onclick="filterNews('All',this)">All categories</button>
+<button class="pill" onclick="filterNews('Call of Duty',this)">Call of Duty</button>
+<button class="pill" onclick="filterNews('Esports',this)">Esports</button>
+<button class="pill" onclick="filterNews('Fortnite',this)">Fortnite</button>
+<button class="pill" onclick="filterNews('GTA 6',this)">GTA 6</button>
+<button class="pill" onclick="filterNews('Gaming Industry',this)">Gaming Industry</button>
+<button class="pill" onclick="filterNews('Nintendo',this)">Nintendo</button>
+<button class="pill" onclick="filterNews('PUBG',this)">PUBG</button>
+<button class="pill" onclick="filterNews('PlayStation',this)">PlayStation</button>
+<button class="pill" onclick="filterNews('Upcoming Games',this)">Upcoming Games</button>
+<button class="pill" onclick="filterNews('Valorant',this)">Valorant</button>
+<button class="pill" onclick="filterNews('Xbox',this)">Xbox</button>
+</div>
 
-<section id="latest">
-  <div class="section-head">
-    <h2>Latest Stories</h2><span>STAY IN THE GAME</span>
-  </div>
+<main class="news">
 
-  <div class="categories" id="categories">
-    <button class="category active" data-cat="all">All News</button>
-    <button class="category" data-cat="pc">PC</button>
-    <button class="category" data-cat="playstation">PlayStation</button>
-    <button class="category" data-cat="xbox">Xbox</button>
-    <button class="category" data-cat="nintendo">Nintendo</button>
-    <button class="category" data-cat="mobile">Mobile</button>
-  </div>
+<article class="card" data-cat="GTA 6">
+<h3>GTA 6 Breaks Records: 2026's Best-Selling Physical Game in the US</h3>
+<div class="meta"><span class="chip">GTA 6</span><span>AT · 2026-12-05</span></div>
+<p>Grand Theft Auto 6 is not just a big launch. It is now the biggest one of the year in the United States, and one of the biggest the industry has ever seen.</p>
+<p>According to sales data from Circana, GTA 6 has become 2026's best-selling physical game in the US. It is also reported to be the biggest physical launch in the country, in both units and dollars, since The Legend of Zelda: Tears of the Kingdom in 2023.</p>
+<p>The scale of the launch is hard to overstate. Rockstar Games and Take-Two have confirmed day-one sales of $3.79 billion, and Sony has called it the biggest launch in PlayStation history. The game launched earlier this month for PlayStation 5 and Xbox Series X/S, and it arrived to critical acclaim.</p>
+<p>It has not been a perfect launch, though. Some players on PS5 have reported crashes, and Rockstar has already released a second update aimed at fixing progression issues, crashes and several other bugs.</p>
+<p>That is the story of GTA 6 so far: record-breaking sales on one side, and a live game that Rockstar is still patching on the other. For a game that players waited more than a decade for, the numbers suggest the wait was worth it for Rockstar - and for millions of players, the streets of Leonida are now open.</p>
+<div class="tags"><span class="tag">GTA 6</span><span class="tag">Rockstar Games</span><span class="tag">PS5</span><span class="tag">Xbox</span><span class="tag">Sales</span></div>
+</article>
 
-  <div class="news-layout">
-    <div>
-      <div class="news-grid" id="newsGrid">
-        <article class="news-card" data-cat="pc">
-          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700" alt="Gaming event">
-          <div class="news-body">
-            <span class="label">PC GAMING</span>
-            <h3>The PC gaming world keeps pushing boundaries</h3>
-            <p>Explore the technology and experiences changing PC gaming.</p>
-            <div class="meta">AYZN EDITORIAL · FEATURE</div>
-          </div>
-        </article>
+<article class="card" data-cat="PlayStation">
+<h3>PS Plus December: These 3 Games Are Free This Month</h3>
+<div class="meta"><span class="chip">PlayStation</span><span>AT · 2026-12-05</span></div>
+<p>December is here, and PlayStation Plus members have three new games to add to their libraries this month.</p>
+<p>Sony has announced the PS Plus monthly games lineup for December. The three titles are Tony Hawk's Pro Skater 3 + 4, Dragon Ball Xenoverse 2, and Amnesia: The Bunker. All three games are playable starting December 1.</p>
+<p>Tony Hawk's Pro Skater 3 + 4 brings back two classic skateboarding games in one remake collection, rebuilt for modern consoles. Dragon Ball Xenoverse 2 lets players create their own fighter and step into the Dragon Ball universe, while Amnesia: The Bunker is a survival horror title for players who like their games tense and dark.</p>
+<p>It is a varied month: one sports remake, one anime action game, and one horror game. Whatever kind of player you are, at least one of the three is likely to be worth a download.</p>
+<p>As always, the games are available to claim for PlayStation Plus members while they are on offer. Once claimed, they stay in your library for as long as your membership is active.</p>
+<div class="tags"><span class="tag">PlayStation</span><span class="tag">PS Plus</span><span class="tag">PS5</span><span class="tag">Tony Hawk</span><span class="tag">Dragon Ball</span></div>
+</article>
 
-        <article class="news-card" data-cat="playstation">
-          <img src="https://images.unsplash.com/photo-1605901309584-818e25960a8f?w=700" alt="Console gaming">
-          <div class="news-body">
-            <span class="label">PLAYSTATION</span>
-            <h3>What makes the next generation of consoles exciting?</h3>
-            <p>A look at the features shaping modern console experiences.</p>
-            <div class="meta">AYZN EDITORIAL · FEATURE</div>
-          </div>
-        </article>
+<article class="card" data-cat="Nintendo">
+<h3>Nintendo Direct: Mario Tennis, Metroid Prime 4 and More Announced</h3>
+<div class="meta"><span class="chip">Nintendo</span><span>AT · 2026-12-05</span></div>
+<p>Nintendo has closed out the year with a packed Direct showcase, and there is plenty for Switch players to look forward to.</p>
+<p>At the Nintendo Direct showcase, the company announced a new Mario Tennis game, a new Yoshi game, and confirmed the release date for Metroid Prime 4: Beyond. The showcase also included Super Mario Galaxy 1+2 and new Donkey Kong Bananza DLC.</p>
+<p>Mario Tennis Fever is the headline for sports fans, bringing Nintendo's tennis series back with a new entry. The new Yoshi game continues one of Nintendo's most family-friendly series, while Metroid Prime 4: Beyond finally has a confirmed release date after years of waiting.</p>
+<p>For long-time Nintendo fans, the Super Mario Galaxy 1+2 announcement is just as big. Two of the most loved Mario games are coming back, and the Donkey Kong Bananza DLC gives players more to do in one of this year's biggest Switch games.</p>
+<p>It was a Direct that covered almost everyone: sports, platforming, adventure and nostalgia, all in one show. Nintendo is clearly not slowing down as the year ends.</p>
+<div class="tags"><span class="tag">Nintendo</span><span class="tag">Nintendo Direct</span><span class="tag">Mario</span><span class="tag">Metroid Prime 4</span><span class="tag">Yoshi</span></div>
+</article>
 
-        <article class="news-card" data-cat="xbox">
-          <img src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=700" alt="Gaming controller">
-          <div class="news-body">
-            <span class="label">XBOX</span>
-            <h3>The changing future of console gaming</h3>
-            <p>Discover the ideas and technology behind modern gaming.</p>
-            <div class="meta">AYZN EDITORIAL · FEATURE</div>
-          </div>
-        </article>
+<article class="card" data-cat="Upcoming Games">
+<h3>Marvel's Iron Man Announced for 2027</h3>
+<div class="meta"><span class="chip">Upcoming Games</span><span>AT · 2026-12-05</span></div>
+<p>Marvel's Iron Man is officially on the way, and it is coming to PC, PlayStation 5 and Xbox Series S/X in 2027.</p>
+<p>Publisher EA and developer Motive Studio have announced the superhero action-adventure game, which will tell an original story following Tony Stark early in his career as he becomes Iron Man. It is not a retelling of a film or a comic - it is a new take on the character, built for modern consoles and PC.</p>
+<p>Fans will not have to wait long for a first proper look. The game will get an in-depth gameplay showcase on January 20, where Motive Studio is expected to show how flying, combat and the Iron Man suit itself will actually feel to play.</p>
+<p>Motive Studio is no stranger to big licensed games, and Iron Man is one of Marvel's most popular heroes. If the showcase delivers, this could be one of 2027's biggest releases.</p>
+<p>For now, the wait is on. January 20 is the date to mark - that is when we will finally see Iron Man in action.</p>
+<div class="tags"><span class="tag">Iron Man</span><span class="tag">Marvel</span><span class="tag">EA</span><span class="tag">Motive Studio</span><span class="tag">Upcoming Games</span></div>
+</article>
 
-        <article class="news-card" data-cat="mobile">
-          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700" alt="Video gaming">
-          <div class="news-body">
-            <span class="label">MOBILE GAMING</span>
-            <h3>Mobile gaming is becoming a bigger universe</h3>
-            <p>How mobile platforms are changing the way people play.</p>
-            <div class="meta">AYZN EDITORIAL · FEATURE</div>
-          </div>
-        </article>
-      </div>
-      <p class="empty" id="empty">No stories found. Try another search.</p>
-    </div>
+<article class="card" data-cat="Upcoming Games">
+<h3>State of Decay 3 Early Access Launches March 2, 2027</h3>
+<div class="meta"><span class="chip">Upcoming Games</span><span>AT · 2026-12-05</span></div>
+<p>State of Decay 3 is finally on the way, and fans will not have to wait for a full launch to play it. The zombie survival game will arrive in early access on March 2, 2027.</p>
+<p>Developer Undead Labs has been working on the third entry in the series for years, and early access will let players jump in while the game is still being finished. Expect the series' familiar mix of base building, scavenging and surviving against the undead - now on a bigger scale than ever before.</p>
+<p>Early access also means the game will keep growing after launch, with updates shaped by player feedback. For survival fans, March 2, 2027 is the date to mark.</p>
+<div class="tags"><span class="tag">State of Decay 3</span><span class="tag">Undead Labs</span><span class="tag">Xbox</span><span class="tag">Upcoming Games</span></div>
+</article>
 
-    <aside class="sidebar">
-      <h3>Popular Right Now</h3>
-      <div class="rank"><strong>01</strong><div><p>Grand Theft Auto</p><small>Trending game</small></div></div>
-      <div class="rank"><strong>02</strong><div><p>Call of Duty</p><small>Trending game</small></div></div>
-      <div class="rank"><strong>03</strong><div><p>Fortnite</p><small>Trending game</small></div></div>
-      <div class="rank"><strong>04</strong><div><p>Minecraft</p><small>Trending game</small></div></div>
-      <div class="rank"><strong>05</strong><div><p>Elden Ring</p><small>Trending game</small></div></div>
-    </aside>
-  </div>
-</section>
+<article class="card" data-cat="Gaming Industry">
+<h3>Four Xbox Exclusives Are Coming to PS5 and Switch</h3>
+<div class="meta"><span class="chip">Gaming Industry</span><span>AT · 2026-12-05</span></div>
+<p>Microsoft is bringing four of its Xbox exclusive games to PlayStation 5 and Nintendo Switch.</p>
+<p>The four games are Hi-Fi Rush, Pentiment, Sea of Thieves and Grounded. All four were previously only available on Xbox and PC, and all four are now reaching new players on rival consoles.</p>
+<p>It is a big shift for Xbox. Sea of Thieves brings Rare's pirate adventure to PlayStation players, Grounded brings Obsidian's survival game to a new audience, Hi-Fi Rush brings its rhythm-action style to more platforms, and Pentiment brings its story-driven adventure to Switch and PS5.</p>
+<p>Microsoft has said this does not mean every Xbox game is going multiplatform, but for these four games, the door is now open - and millions of new players can finally try them.</p>
+<div class="tags"><span class="tag">Xbox</span><span class="tag">Microsoft</span><span class="tag">PlayStation</span><span class="tag">Nintendo Switch</span><span class="tag">Gaming Industry</span></div>
+</article>
 
-<section class="newsletter">
-  <span class="tag">THE AYZN UPDATE</span>
-  <h2>Never Miss a Game-Changing Story.</h2>
-  <p>Gaming news, delivered straight to your inbox.</p>
-  <form onsubmit="event.preventDefault();alert('Newsletter signup will be available soon!')">
-    <input type="email" placeholder="Your email address" required>
-    <button type="submit">COMING SOON</button>
-  </form>
-</section>
+<article class="card" data-cat="GTA 6">
+<h3>GTA 6: A Decade in the Making</h3>
+<div class="meta"><span class="chip">GTA 6</span><span>AT · 2026-12-05</span></div>
+<p>Some games are releases. GTA 6 is an event.</p>
+<p>Players waited more than a decade for Rockstar Games to return to the world of Grand Theft Auto. In that time, GTA 5 became one of the best-selling games in history, GTA Online became a world of its own, and an entire generation of players grew up hearing that the next Grand Theft Auto was coming - someday.</p>
+<p>Then it arrived, and it broke almost every record in sight.</p>
+<p>GTA 6 takes players back to Vice City and the state of Leonida, following Jason Duval and Lucia Caminos - a duo caught in a criminal conspiracy after an easy score goes wrong. It is the first Grand Theft Auto with a female lead character, and the first built entirely for the current generation of consoles.</p>
+<p>What makes GTA 6 different is not just its scale. It is how alive Leonida feels. The trailers showed beaches packed with people, neon-soaked streets, swamps, small towns and a city that never seems to sleep. Rockstar has always been good at building worlds, but this one feels like a place that exists whether you are playing or not.</p>
+<p>The numbers tell the rest of the story. Day-one sales of $3.79 billion. The best-selling physical game in the US in 2026. The biggest launch in PlayStation history. For a game that took more than a decade to make, the wait was worth it - at least for Rockstar.</p>
+<p>It has not been a perfect launch. Players have reported crashes, and Rockstar has already released updates to fix progression issues and bugs. That is the reality of a game this big: no launch is flawless, and the work continues long after release day.</p>
+<p>But the bigger story is what GTA 6 means for gaming. It proves that players will still wait years for a single-player game, that a great world still matters more than a live-service checklist, and that the biggest moments in gaming are still the ones we share.</p>
+<p>A decade of waiting. One game. And a record that may stand for a very long time.</p>
+<div class="tags"><span class="tag">GTA 6</span><span class="tag">Rockstar Games</span><span class="tag">Feature</span><span class="tag">Vice City</span></div>
+</article>
+
+<article class="card" data-cat="GTA 6">
+<h3>GTA 6 Review</h3>
+<div class="meta"><span class="chip">GTA 6</span><span>AT · 2026-12-05</span></div>
+<p>Grand Theft Auto 6 is the game players waited more than a decade for - and for the most part, it was worth the wait.</p>
+<p>Rockstar takes us back to Vice City and the wider state of Leonida, following Jason Duval and Lucia Caminos after an easy score goes wrong and pulls them into a criminal conspiracy. It is the first GTA with a female lead, and the chemistry between the two leads carries the story from start to finish.</p>
+<p>The world is the star here. Leonida feels alive in a way few open worlds ever have - beaches packed with people, neon streets, swamps, small towns and a city that keeps moving whether you are watching or not. Driving through Vice City at sunset, with the radio on, is one of those moments that reminds you why you love games.</p>
+<p>Missions are varied and confident, mixing classic GTA chaos with set-pieces that feel like they belong in a film. The shooting, driving and character switching all feel polished, and the sheer density of things to do - side activities, strangers, hidden details - means the game keeps surprising you long after the story ends.</p>
+<p>It is not perfect. Some players have reported crashes, and Rockstar has already released updates to fix progression issues and bugs. A few missions also drag, and the wanted system can feel harsh in the busiest parts of the map.</p>
+<p>But those are footnotes on a game that delivers on almost every promise it made. GTA 6 is not just the biggest game of 2026 - it is one of the best open-world games ever made.</p>
+<p>Verdict: One of the best open-world games ever made. A decade of waiting, and it was worth it.</p>
+<p>Score: 9.5/10</p>
+<p>Pros: Leonida feels alive like no other open world; Jason and Lucia are great leads; varied, confident missions; huge amount of side content and detail.</p>
+<p>Cons: Some players reported crashes at launch; a few missions drag in the middle; wanted system can feel harsh in busy areas.</p>
+<div class="tags"><span class="tag">GTA 6</span><span class="tag">Rockstar Games</span><span class="tag">Review</span><span class="tag">PS5</span><span class="tag">Xbox</span></div>
+</article>
+
+<article class="card" data-cat="Fortnite">
+<h3>Fortnite Infinite Launches December 5</h3>
+<div class="meta"><span class="chip">Fortnite</span><span>AT · 2026-12-05</span></div>
+<p>Fortnite is starting over - but it is not ending.</p>
+<p>Epic Games has announced Fortnite Infinite, a new era for the battle royale that replaces the numbered chapter system. After the Chapter 7 finale event, Out of Time, on December 5, the game will launch as Fortnite Infinite: Season 1 instead of moving into Chapter 8.</p>
+<p>Your locker is safe - Epic has made it clear that nothing is being wiped and there is no separate Fortnite 2 to download. What is changing is the structure: no more numbered chapters, and a brand-new map.</p>
+<p>The new map is the biggest change. Teaser images show beaches, rivers, farmland, forests and snow-capped peaks - and a gigantic wall separating the known map from an unknown area beyond it, hidden in fog. New locations already confirmed include Brite Landing and Barrier Bay.</p>
+<p>The Chapter 7 finale itself is a one-time live event, a musical performance at 2 p.m. ET on December 5, where players can earn a loading screen and a Gold Captain Outfit. The Out of Time playlist opens at 1:20 p.m. ET.</p>
+<p>Fortnite Infinite arrives December 5. The future has a beginning - and for the first time in years, nobody quite knows what the map will look like tomorrow.</p>
+<div class="tags"><span class="tag">Fortnite</span><span class="tag">Epic Games</span><span class="tag">Fortnite Infinite</span><span class="tag">Battle Royale</span></div>
+</article>
+
+<article class="card" data-cat="Valorant">
+<h3>Valorant Patch 13.11 Buffs the Warden</h3>
+<div class="meta"><span class="chip">Valorant</span><span>AT · 2026-12-05</span></div>
+<p>Riot Games is wrapping up 2026 with Valorant Patch 13.11 - the last patch of the year.</p>
+<p>The only balance change is to the Warden, the 2,900-credit rifle. Its fire rate goes up from 6.5 to 7 rounds per second, and its wall penetration rises from Medium to High. Riot says the gun still underperforms next to the Vandal and Phantom at the same price, and it prefers small buffs over making it too strong at once.</p>
+<p>The bigger change is about security. From December 11, PC players ranked Ascendant and above on Windows 10 must have TPM 2.0 and Secure Boot enabled to play Valorant. Riot plans to expand the requirement to more ranks in early 2027 as part of its fight against cheaters.</p>
+<p>The patch also fixes a batch of bugs for Hush, the newest agent, including her Telekinesis pickup range, plus fixes for Yoru's Fakeout and Raze's Blast Pack audio on Sunset. There are no agent balance changes and no map pool changes.</p>
+<p>Patch 13.11 is short, but it sets up 2027: a stronger Warden, stricter anti-cheat, and a clean slate for the new year.</p>
+<div class="tags"><span class="tag">Valorant</span><span class="tag">Riot Games</span><span class="tag">Patch 13.11</span><span class="tag">Warden</span></div>
+</article>
+
+<article class="card" data-cat="Call of Duty">
+<h3>Call of Duty Season 1 Reloaded Is Live</h3>
+<div class="meta"><span class="chip">Call of Duty</span><span>AT · 2026-12-05</span></div>
+<p>Call of Duty: Modern Warfare 4 is getting its biggest mid-season update yet.</p>
+<p>Season 1 Reloaded went live on December 2 at 9 a.m. PT, bringing new maps, weapons, modes and a full holiday overhaul across Multiplayer, Warzone and DMZ.</p>
+<p>In Multiplayer, two new medium-sized 6v6 maps arrive - Ministry and Overflow - plus two new weapons, the JAK 12 Shotgun and the ZLR Talonhawk melee axe. Specialist mode returns, CDL Mosh Pit is back, and seasonal modes Stay Frosty and Snowball Fight bring the holidays into the fight - literally, with snowballs as a weapon.</p>
+<p>Warzone gets the War on Christmas event, with snowballs, gift crates and a new Event Pass, plus Extreme Resurgence and a Snipers and Launchers mode. Buy Stations have been reshuffled, and Modern Warfare 4 weapons are steadier to shoot, with roughly 30% less sway and 20% less flinch.</p>
+<p>DMZ gets a PvE option back, with seasonal events running through December and into January.</p>
+<p>And on mobile, Call of Duty: Mobile Season 11 - Winter Wasteland launches December 9, bringing a Fallout collaboration with Brotherhood of Steel Power Armor, Nuka-Cola bottle caps, and operator skins based on Lucy, The Ghoul and Maximus.</p>
+<p>It is a packed December for Call of Duty - on every platform.</p>
+<div class="tags"><span class="tag">Call of Duty</span><span class="tag">Modern Warfare 4</span><span class="tag">Warzone</span><span class="tag">Season 1 Reloaded</span></div>
+</article>
+
+<article class="card" data-cat="PUBG">
+<h3>PUBG Update 44.2 Adds 5v5 Demolition Mode</h3>
+<div class="meta"><span class="chip">PUBG</span><span>AT · 2026-12-05</span></div>
+<p>PUBG: Battlegrounds is getting a whole new way to play.</p>
+<p>Update 44.2 is live on PC now, with consoles following on December 10, and its headline is Demolition - a permanent tactical 5v5 mode played in first-person perspective. Attackers and defenders battle over the Blue Zone Reactor across rounds, with their own gunplay and movement balance separate from Battle Royale. It will get new content every two months starting in January 2027.</p>
+<p>The update also adds a new weapon, the Repeating Crossbow, which can fire up to seven bolts in succession without reloading - fixing the original crossbow's biggest weakness. It is available on all maps.</p>
+<p>There is also a big collaboration: THE SQUAD feat. IVE brings the K-pop group into the Battlegrounds with themed locations, missions, skins and emotes, following the December 2 release of their song Renegade.</p>
+<p>Finally, a new Event Center gathers events, passes and news in one place, and the Weapon Vault lets players earn weapon skins for free by completing missions - no purchase required.</p>
+<p>For a game that has been running for years, Update 44.2 is a serious statement: PUBG is not just adding content, it is adding a whole new game inside the game.</p>
+<div class="tags"><span class="tag">PUBG</span><span class="tag">Krafton</span><span class="tag">Update 44.2</span><span class="tag">IVE</span></div>
+</article>
+
+<article class="card" data-cat="GTA 6">
+<h3>GTA 6 Beginner's Guide: 7 Tips Before You Start</h3>
+<div class="meta"><span class="chip">GTA 6</span><span>AT · 2026-12-05</span></div>
+<p>GTA 6 is huge, and Leonida does not wait for you to learn it. Here are seven tips to get started right.</p>
+<p>1. Take your time in the story. The missions with Jason and Lucia are the heart of the game - rushing them means missing the best writing and set-pieces Rockstar has made.</p>
+<p>2. Explore Vice City on foot first. Driving is fast, but walking the beaches and streets shows you the side activities, strangers and hidden details you will never see from a car.</p>
+<p>3. Keep some cash in reserve. Early missions pay well, but cars, safehouses and upgrades add up fast. Do not spend everything on the first shiny thing you see.</p>
+<p>4. Learn the wanted system. The higher your wanted level, the harder the police push. Break line of sight, switch vehicles, and use the map to find quieter roads out.</p>
+<p>5. Try side activities early. They are not filler - many of them teach you mechanics, unlock gear and open up new parts of the map.</p>
+<p>6. Save often, and keep a backup save. Big open-world games can surprise you, and a second save file has saved many players from a bad mission outcome.</p>
+<p>7. Play with the radio on. It sounds small, but driving through Vice City at sunset with the right song playing is half the game.</p>
+<p>Leonida is yours now. Take it slow, and enjoy it.</p>
+<div class="tags"><span class="tag">GTA 6</span><span class="tag">Guide</span><span class="tag">Rockstar Games</span><span class="tag">Tips</span></div>
+</article>
+
+<article class="card" data-cat="Valorant">
+<h3>Valorant Warden Guide: How to Use the New Rifle</h3>
+<div class="meta"><span class="chip">Valorant</span><span>AT · 2026-12-05</span></div>
+<p>The Warden is Valorant's newest rifle, and after Patch 13.11 it finally hits the way it should. Here is how to use it.</p>
+<p>What it is: a 2,900-credit rifle - the same price as the Vandal and Phantom. After the patch, it fires 7 rounds per second (up from 6.5) and its wall penetration is now High, up from Medium. It deals 50 damage to the body at any range and 200 to the head, with 18 rounds in the magazine.</p>
+<p>Play to its strengths. The Warden is a heavy hitter built for wallbangs. Hold angles where enemies have to cross thin cover, and punish players who hide behind boxes and walls. Its High penetration is its identity - use it.</p>
+<p>Fight at mid range. The faster fire rate helps most in the common fight distances across maps. Do not try to out-duel a Vandal at long range, and do not spray it like a Phantom up close. Burst, reset, burst.</p>
+<p>Learn the recoil. Riot has already reduced the vertical recoil on the first shots and tightened the spread on follow-up shots. Spend ten minutes in the range learning the pull-down pattern before you take it into ranked.</p>
+<p>Buy it on the right rounds. At 2,900 credits it competes directly with the Vandal and Phantom, so buy it when you want wallbang pressure or when the enemy team keeps playing behind cover - not every round.</p>
+<p>The Warden is not a Vandal replacement. It is a specialist. Used right, it wins rounds other rifles cannot.</p>
+<div class="tags"><span class="tag">Valorant</span><span class="tag">Guide</span><span class="tag">Warden</span><span class="tag">Riot Games</span></div>
+</article>
+
+<article class="card" data-cat="Esports">
+<h3>VCT 2027 Kickoff Qualifiers Underway</h3>
+<div class="meta"><span class="chip">Esports</span><span>AT · 2026-12-05</span></div>
+<p>The road to the 2027 Valorant Champions Tour has begun.</p>
+<p>Open qualifiers for the 2027 VCT Kickoff events are being played right now, with playoffs already underway in North America, Korea and Japan. Teams that came through the open qualifiers are fighting for a place in the main Kickoff events - and for the first big statement of the new season.</p>
+<p>In North America, the playoffs have already produced big matchups, with teams like ENVY and Wildcard facing off as the bracket takes shape. Korea and Japan are running their own playoff brackets at the same time, with their best teams chasing the same goal: a Kickoff spot and an early edge in 2027.</p>
+<p>The timing matters. Valorant Patch 13.11 is the last patch of 2026, so the teams playing now are competing on the version of the game they will take into the new year - Warden buffs included, and the new TPM and Secure Boot rules on the way for top-ranked PC players.</p>
+<p>Kickoff is where the VCT season starts. The qualifiers are where it is earned. Keep an eye on the playoffs - the teams that come through here will be the ones to watch in 2027.</p>
+<div class="tags"><span class="tag">Valorant</span><span class="tag">VCT</span><span class="tag">Esports</span><span class="tag">Riot Games</span></div>
+</article>
+
+<article class="card" data-cat="Xbox">
+<h3>Xbox Game Pass December 2026 Games Revealed</h3>
+<div class="meta"><span class="chip">Xbox</span><span>AT · 2026-12-05</span></div>
+<p>Microsoft has revealed the final Xbox Game Pass lineup of 2026, and it is a packed holiday list.</p>
+<p>Twelve games join the service between December 2 and December 17. The biggest is The Outer Worlds 2, Obsidian's sci-fi RPG sequel, arriving December 2 on Cloud, Xbox Series X|S, handheld and PC. Schedule I arrives December 10, and Doki Doki Literature Club Plus! and Luna Abyss land December 15.</p>
+<p>Two games were available immediately on December 1: The Outlast Trials, the co-op horror game, and Hela: of Mice &amp; Magic, a day-one 3D co-op adventure where you play as a brave little mouse.</p>
+<p>Other additions include Crashout Crew and inKonbini on December 2, FreeStyle Football 2 on December 3, The Precinct and The Grinch 2 on December 8, and Echo Generation 2 on December 17.</p>
+<p>Game Pass subscribers also get a selection of Bethesda DLC on December 17, including Starfield: Shattered Space, Doom Eternal: The Ancient Gods and Prey: Mooncrash, as part of 40 years of Bethesda.</p>
+<p>This is the last Game Pass announcement until January 2027 - so if you are looking for something to play over the holidays, the list is set.</p>
+<div class="tags"><span class="tag">Xbox</span><span class="tag">Game Pass</span><span class="tag">The Outer Worlds 2</span><span class="tag">Microsoft</span></div>
+</article>
+
+<article class="card" data-cat="Nintendo">
+<h3>Switch 2 Bundle Deal Ends December 5</h3>
+<div class="meta"><span class="chip">Nintendo</span><span>AT · 2026-12-05</span></div>
+<p>Nintendo has set the dates for its Switch 2 holiday season - and the clock is ticking.</p>
+<p>The Switch 2 + Mario Kart World Bundle is $499.99 on Nintendo's US store until December 5 - the same price as the console on its own, with the game and three months of online play included. After December 5, the bundle goes back to $549.99. December 13 is the last day to order for Christmas Eve delivery.</p>
+<p>Looking ahead, Nintendo has announced Kirby and the World Beyond for Switch 2, launching March 4, 2027. The open-world Kirby game follows Kirby and the Forgotten World and brings back Kirby's signature copy ability. It will cost $70 digitally and $80 physically, with amiibo support included.</p>
+<p>Other Switch 2 news: a demo for Fate/Extra Record arrives December 18, with the full game on January 28, 2027, and save data carrying over. Demon Turf: Nintendo Switch 2 Edition launches December 22.</p>
+<p>If a Switch 2 is on your Christmas list, December 5 is the date to remember - after that, the bundle deal is gone.</p>
+<div class="tags"><span class="tag">Nintendo</span><span class="tag">Switch 2</span><span class="tag">Kirby</span><span class="tag">Mario Kart World</span></div>
+</article>
+
+<article class="card" data-cat="PlayStation">
+<h3>Marvel's Wolverine Free Patch Adds Permadeath Mode</h3>
+<div class="meta"><span class="chip">PlayStation</span><span>AT · 2026-12-05</span></div>
+<p>Marvel's Wolverine is getting a big free update on PS5 today.</p>
+<p>Insomniac Games has released Patch 1.003.000, weighing in at 1.721GB, adding a new suit for Logan, more Nightmare Trials, new abilities and a permadeath mode - all for free.</p>
+<p>Nightmare Trials are the game's combat challenge mode, and the new trials give players more ways to test their skills with Wolverine's claws. The new abilities expand how Logan fights, and permadeath mode is for the bravest players: one life, no second chances.</p>
+<p>The update comes as GTA 6 continues to drive huge demand for PS5 consoles. Sony has even opened pre-orders for certified refurbished PS5 Slim models - $499 for the Digital Edition with a Cosmic Red controller, and $549 for the disc edition with a Midnight Black controller - shipping December 18, each with a 12-month warranty.</p>
+<p>For Wolverine players, though, the news is simple: a new suit, new trials, new abilities and permadeath, all in one free patch, available now.</p>
+<div class="tags"><span class="tag">Marvel's Wolverine</span><span class="tag">Insomniac</span><span class="tag">PlayStation</span><span class="tag">PS5</span></div>
+</article>
 
 </main>
 
 <footer>
-  <div><strong>AYZN GAMING.</strong><br>PLAY BEYOND.</div>
-  <div>Independent gaming culture & editorial platform.</div>
-  <div>© 2026 AYZN GAMING</div>
+<a href="#">About</a>
+<a href="#">Contact</a>
+<a href="#">Privacy Policy</a>
+<br><br>
+&copy; 2026 Ayzn Gaming — All 18 stories included in this file.
 </footer>
 
 <script>
-const buttons=document.querySelectorAll('.category');
-const cards=document.querySelectorAll('.news-card');
-const search=document.getElementById('search');
-let active='all';
-
-function filterNews(){
-  let query=search.value.toLowerCase();
-  let visible=0;
-  cards.forEach(card=>{
-    let category=card.dataset.cat;
-    let matchesCategory=active==='all'||category===active;
-    let matchesSearch=card.innerText.toLowerCase().includes(query);
-    card.style.display=matchesCategory&&matchesSearch?'block':'none';
-    if(matchesCategory&&matchesSearch)visible++;
+function filterNews(cat, btn) {
+  document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(c => {
+    c.style.display = (cat === 'All' || c.dataset.cat === cat) ? '' : 'none';
   });
-  document.getElementById('empty').style.display=visible?'none':'block';
 }
-buttons.forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    buttons.forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    active=btn.dataset.cat;
-    filterNews();
-  });
-});
-search.addEventListener('input',filterNews);
 </script>
 </body>
 </html>
